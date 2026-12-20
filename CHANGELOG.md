@@ -4,6 +4,10 @@ All notable changes to this catalogue are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- List the VoiceML RTC SDK (`@voicetel.com/voiceml-rtc` 0.4.0) as a separate client / real-time SDK, with its install command, browser bundle, examples, release and licence. The REST SDK count stays at eight. The registry check now also verifies the advertised RTC SDK version on npm.
+
 ### Fixed
 
 - npm and Maven Central now serve v0.9.3, so both are removed from `pending-registries.json`. This re-enables the strict registry check, which the scheduled run on 2026-10-19 had failed because Maven caught up.

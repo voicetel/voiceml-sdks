@@ -1,16 +1,18 @@
 # 🎙️ VoiceML SDKs
 
-Official client libraries for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — VoiceTel's Twilio-compatible voice, messaging and answering-machine-detection service. Eight hand-written SDKs in public repositories; see [License](#-license) for their individual terms.
+Official client libraries for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — VoiceTel's Twilio-compatible voice, messaging and answering-machine-detection service. Eight hand-written REST SDKs in public repositories, plus a client-side [RTC SDK](#-client--real-time-sdk) for WebRTC calling; see [License](#-license) for their individual terms.
 
 ![API](https://img.shields.io/badge/API-v0.9.4-blue)
 ![Compatibility](https://img.shields.io/badge/Twilio--compatible-wire%20format-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![SDKs](https://img.shields.io/badge/SDKs-8-brightgreen)
+![RTC SDK](https://img.shields.io/badge/RTC%20SDK-0.4.0-blue)
 
 ## 📚 Table of Contents
 
 - [Why VoiceML](#-why-voiceml)
 - [Pick your language](#-pick-your-language)
+- [Client / real-time SDK](#-client--real-time-sdk)
 - [Releases](#-releases)
 - [Tooling](#-tooling)
 - [What every SDK gives you](#-what-every-sdk-gives-you)
@@ -45,6 +47,16 @@ Each row links to the official SDK source, and every install command selects a p
 
 The official .NET package is [`VoiceML` on nuget.org](https://www.nuget.org/packages/VoiceML), owned by the `voicetel` organization. To build from source instead, follow the SDK's [installation guide](https://github.com/voicetel/voiceml-csharp-sdk/blob/main/docs/installation.md).
 
+## 📞 Client / real-time SDK
+
+The REST SDKs above run on your server. For calls from the user's own device, the **VoiceML RTC SDK** is the official TypeScript / JavaScript WebRTC client SDK: SIP over secure WebSocket (WSS) and WebRTC voice calling for web pages, Electron apps, and Capacitor apps, with a strongly typed `Device` and `Call` API. It authenticates with a short-lived VoiceML access token minted on your backend, so no API key or SIP password reaches the client. It is a separate product with its own version line, not a ninth REST SDK.
+
+| Platform | Repo | Install | Idiomatic style |
+|---|---|---|---|
+| 📞 **Browser / Electron / Capacitor** | [voiceml-rtc-sdk](https://github.com/voicetel/voiceml-rtc-sdk) | `npm install @voicetel.com/voiceml-rtc sip.js@0.21.2` | Strict TypeScript, ESM and CommonJS, `sip.js` 0.21.2 as the sole peer dependency |
+
+Without a bundler, load the pinned browser bundle from jsDelivr, which includes `sip.js` and exposes the global `VoiceML`: `https://cdn.jsdelivr.net/npm/@voicetel.com/voiceml-rtc@0.4.0/dist/browser/voiceml-rtc.min.js`. The same build is also on GitHub Packages as `@voicetel/voiceml-rtc`. Runnable examples (token server, browser quickstart, CDN script tag, React, Electron, Capacitor, TURN relay) are in its [examples](https://github.com/voicetel/voiceml-rtc-sdk/tree/main/examples) folder.
+
 ## 🏷️ Releases
 
 For maintainers: run **SDK release preflight** in this repository before tagging a coordinated release. It checks the candidate version files and successful CI on the exact commits of all eight SDKs and rejects reused tags. Tag only the SHAs shown in the successful run, after confirming the SDK-to-spec mapping. After tagging, wait for each publish workflow and check the advertised registries and GitHub Releases before updating this catalogue.
@@ -63,6 +75,8 @@ Release status checked **2026-10-21**: all eight SDK repositories have a **v0.9.
 | 🐘 PHP | [v0.9.5](https://github.com/voicetel/voiceml-php-sdk/releases/tag/v0.9.5) | [history](https://github.com/voicetel/voiceml-php-sdk/releases) |
 | 💎 Ruby | [v0.9.5](https://github.com/voicetel/voiceml-ruby-sdk/releases/tag/v0.9.5) | [history](https://github.com/voicetel/voiceml-ruby-sdk/releases) |
 | 🦅 Swift | [v0.9.5](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.5) | [history](https://github.com/voicetel/voiceml-swift/releases) |
+
+The RTC SDK is released separately, outside the coordinated REST release and its preflight. Its latest release is [v0.4.0](https://github.com/voicetel/voiceml-rtc-sdk/releases/tag/v0.4.0) ([history](https://github.com/voicetel/voiceml-rtc-sdk/releases)), published to npm as `@voicetel.com/voiceml-rtc` 0.4.0.
 
 Release highlights:
 - **v0.7.x and earlier** — calls, conferences, queues, applications, recordings, incoming phone numbers, SMS and REST payment-session control; README consistency updates and model fixes.
@@ -268,7 +282,7 @@ Every SDK's README lists the per-language nuances.
 ## 🔢 Versioning
 
 - Latest **released SDK repository tags**: **v0.9.5** (published to PyPI, npm, the Go proxy, Maven Central, RubyGems, Packagist and NuGet). This catalogue's latest release is **v0.9.5**.
-- The eight language SDKs track the API spec version together at release time. The CLI has its own version line; collections and catalogue releases can lag.
+- The eight language SDKs track the API spec version together at release time. The RTC SDK and the CLI have their own version lines; collections and catalogue releases can lag.
 - A spec version alone does not establish operation coverage: the document can change before the next version cut. Match coverage claims to a dated spec snapshot and a passing contract test, and check Unreleased changes separately from published packages.
 - The public API reference is at [voicetel.com/docs/api/v0.9/voiceml/](https://voicetel.com/docs/api/v0.9/voiceml/). The path uses major.minor, so patch releases stay on `/v0.9/`.
 
@@ -288,6 +302,7 @@ This catalogue is licensed under the **MIT License**: see [LICENSE](LICENSE). SD
 
 - **Python, TypeScript, Go, Java, C# and PHP** carry **MIT with Commons Clause** terms in their repository `LICENSE` files.
 - **Ruby and Swift** carry plain **MIT** licences.
+- The **RTC SDK** carries **MIT with Commons Clause** terms (checked 2026-12-20).
 
 Read the `LICENSE` in the specific SDK repository linked above; a registry badge or package metadata is not a substitute for that text.
 
