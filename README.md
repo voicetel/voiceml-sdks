@@ -58,7 +58,7 @@ Checked **2026-12-20** against the exact `origin/main` commits below and their c
 | 🐹 Go | [`fe78ae4`](https://github.com/voicetel/voiceml-go-sdk/commit/fe78ae4bf0fd645073ff2763321b7ef8e6ff5ef3) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
 | ☕ Java | [`9ba42e9`](https://github.com/voicetel/voiceml-java-sdk/commit/9ba42e9b3580a9d4814e02a0d7b801daaab74bff) | 0.9.7 / `3b15c952` | 346/346 | 229/229 |
 | 🟪 C# / .NET | [`334f2ac`](https://github.com/voicetel/voiceml-csharp-sdk/commit/334f2ac5de2dcb49c2e3ea9aa8133ae95c7f7250) | 0.9.7 / `3b15c952` | 346/346 | 229/229 on .NET 8 and .NET 10 |
-| 💎 Ruby | [`ef09eee`](https://github.com/voicetel/voiceml-ruby-sdk/commit/ef09eee8e6117e48faab6b9fea7af6e07c7b446c) | 0.9.7 / `3b15c952` | 346/346 | 229/229 |
+| 💎 Ruby | [`ce8d39e`](https://github.com/voicetel/voiceml-ruby-sdk/commit/ce8d39e752110fcd9a3d11bcbfbd6b2cd9aa11aa) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
 | 🐘 PHP | [`8c4ae05`](https://github.com/voicetel/voiceml-php-sdk/commit/8c4ae0503be8675d00ae4cab29b15d106d9448b6) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
 | 🦅 Swift | [`0c06909`](https://github.com/voicetel/voiceml-swift/commit/0c069096b2019045d30779d8f4d11a370d3a495a) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
 
