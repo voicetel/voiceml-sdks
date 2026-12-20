@@ -6,7 +6,7 @@ Official client libraries for the [VoiceML REST API](https://voicetel.com/docs/a
 ![Compatibility](https://img.shields.io/badge/Twilio--compatible-wire%20format-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![SDKs](https://img.shields.io/badge/SDKs-8-brightgreen)
-![RTC SDK](https://img.shields.io/badge/RTC%20SDK-0.4.0-blue)
+![RTC SDK](https://img.shields.io/badge/RTC%20SDK-0.4.1-blue)
 
 ## 📚 Table of Contents
 
@@ -55,7 +55,7 @@ The REST SDKs above run on your server. For calls from the user's own device, th
 |---|---|---|---|
 | 📞 **Browser / Electron / Capacitor** | [voiceml-rtc-sdk](https://github.com/voicetel/voiceml-rtc-sdk) | `npm install @voicetel.com/voiceml-rtc sip.js@0.21.2` | Strict TypeScript, ESM and CommonJS, `sip.js` 0.21.2 as the sole peer dependency |
 
-Without a bundler, load the pinned browser bundle from jsDelivr, which includes `sip.js` and exposes the global `VoiceML`: `https://cdn.jsdelivr.net/npm/@voicetel.com/voiceml-rtc@0.4.0/dist/browser/voiceml-rtc.min.js`. The same build is also on GitHub Packages as `@voicetel/voiceml-rtc`. Runnable examples (token server, browser quickstart, CDN script tag, React, Electron, Capacitor, TURN relay) are in its [examples](https://github.com/voicetel/voiceml-rtc-sdk/tree/main/examples) folder.
+Without a bundler, load the pinned browser bundle from jsDelivr, which includes `sip.js` and exposes the global `VoiceML`: `https://cdn.jsdelivr.net/npm/@voicetel.com/voiceml-rtc@0.4.1/dist/browser/voiceml-rtc.min.js`. The same build is also on GitHub Packages as `@voicetel/voiceml-rtc`. Runnable examples (token server, browser quickstart, CDN script tag, React, Electron, Capacitor, TURN relay) are in its [examples](https://github.com/voicetel/voiceml-rtc-sdk/tree/main/examples) folder.
 
 ## 🏷️ Releases
 
@@ -76,7 +76,7 @@ Release status checked **2026-10-21**: all eight SDK repositories have a **v0.9.
 | 💎 Ruby | [v0.9.5](https://github.com/voicetel/voiceml-ruby-sdk/releases/tag/v0.9.5) | [history](https://github.com/voicetel/voiceml-ruby-sdk/releases) |
 | 🦅 Swift | [v0.9.5](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.5) | [history](https://github.com/voicetel/voiceml-swift/releases) |
 
-The RTC SDK is released separately, outside the coordinated REST release and its preflight. Its latest release is [v0.4.0](https://github.com/voicetel/voiceml-rtc-sdk/releases/tag/v0.4.0) ([history](https://github.com/voicetel/voiceml-rtc-sdk/releases)), published to npm as `@voicetel.com/voiceml-rtc` 0.4.0.
+The RTC SDK is released separately, outside the coordinated REST release and its preflight. Its latest release is [v0.4.1](https://github.com/voicetel/voiceml-rtc-sdk/releases/tag/v0.4.1) ([history](https://github.com/voicetel/voiceml-rtc-sdk/releases)), published to npm as `@voicetel.com/voiceml-rtc` 0.4.1.
 
 Release highlights:
 - **v0.7.x and earlier** — calls, conferences, queues, applications, recordings, incoming phone numbers, SMS and REST payment-session control; README consistency updates and model fixes.

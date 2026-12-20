@@ -6,7 +6,7 @@ All notable changes to this catalogue are documented here.
 
 ### Added
 
-- List the VoiceML RTC SDK (`@voicetel.com/voiceml-rtc` 0.4.0) as a separate client / real-time SDK, with its install command, browser bundle, examples, release and licence. The REST SDK count stays at eight. The registry check now also verifies the advertised RTC SDK version on npm.
+- List the VoiceML RTC SDK (`@voicetel.com/voiceml-rtc` 0.4.1) as a separate client / real-time SDK, with its install command, browser bundle, examples, release and licence. The REST SDK count stays at eight. The registry check now also verifies the advertised RTC SDK version on npm.
 
 ### Fixed
 
