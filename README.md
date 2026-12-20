@@ -39,25 +39,25 @@ Each row links to the official SDK source, and every install command selects a p
 | 🐍 **Python** | [voiceml-python-sdk](https://github.com/voicetel/voiceml-python-sdk) | `pip install voiceml` | `Client` + `AsyncClient`, Pydantic v2, httpx |
 | 🟦 **TypeScript / Node** | [voiceml-node-sdk](https://github.com/voicetel/voiceml-node-sdk) | `npm install @voicetel.com/voiceml` | ESM and CommonJS, async-only, `fetch`-based, zero runtime deps |
 | 🐹 **Go** | [voiceml-go-sdk](https://github.com/voicetel/voiceml-go-sdk) | `go get github.com/voicetel/voiceml-go-sdk` | `context.Context`, stdlib `net/http`, zero deps |
-| ☕ **Java** | [voiceml-java-sdk](https://github.com/voicetel/voiceml-java-sdk) | `com.voicetel:voiceml:0.9.5` | Java 11, `java.net.http`, Jackson, builders |
+| ☕ **Java** | [voiceml-java-sdk](https://github.com/voicetel/voiceml-java-sdk) | `com.voicetel:voiceml:0.9.8` | Java 11, `java.net.http`, Jackson, builders |
 | 🟪 **C# / .NET** | [voiceml-csharp-sdk](https://github.com/voicetel/voiceml-csharp-sdk) | `dotnet add package VoiceML` | .NET 8+, `async/await`, `System.Text.Json`, no runtime package dependencies |
 | 🐘 **PHP** | [voiceml-php-sdk](https://github.com/voicetel/voiceml-php-sdk) | `composer require voicetel/voiceml` | PHP 8.1+, Guzzle 7, typed enums, PSR-4 |
-| 💎 **Ruby** | [voiceml-ruby-sdk](https://github.com/voicetel/voiceml-ruby-sdk) | `gem install voiceml` | Ruby 3.1+, stdlib `Net::HTTP`, kwargs, zero gem deps |
+| 💎 **Ruby** | [voiceml-ruby-sdk](https://github.com/voicetel/voiceml-ruby-sdk) | `gem install voiceml` | Ruby 3.3+, stdlib `Net::HTTP`, kwargs, zero runtime gem deps |
 | 🦅 **Swift** | [voiceml-swift](https://github.com/voicetel/voiceml-swift) | SwiftPM: `https://github.com/voicetel/voiceml-swift` | Swift 5.9, `async throws`, `URLSession`, iOS/macOS/tvOS/watchOS/Linux |
 
 The official .NET package is [`VoiceML` on nuget.org](https://www.nuget.org/packages/VoiceML), owned by the `voicetel` organization. To build from source instead, follow the SDK's [installation guide](https://github.com/voicetel/voiceml-csharp-sdk/blob/main/docs/installation.md).
 
 ### Verified REST SDK source snapshots
 
-Checked **2026-12-20** against the exact `origin/main` commits below and their closed-task results. These are source-snapshot results, not published-package claims or live runtime parity. The offline corpus contains **224 successful-response fixtures plus 5 error fixtures**; those five error examples are not complete error coverage. A spec version and fixture hash apply only to that row's vendored snapshot, so later canonical changes require fresh verification.
+Checked **2026-12-20** against the exact evidence commits below and their closed-task results. These are source-snapshot results, not published-package claims or live runtime parity. The offline corpus contains **224 successful-response fixtures plus 5 error fixtures**; those five error examples are not complete error coverage. A spec version and fixture hash apply only to that row's vendored snapshot, so later canonical changes require fresh verification.
 
-| Language | Verified `origin/main` commit | Vendored spec / fixture SHA-256 prefix | Contract operations | Offline fixtures |
+| Language | Verified evidence commit | Vendored spec / fixture SHA-256 prefix | Contract operations | Offline fixtures |
 |---|---|---|---|---|
 | 🐍 Python | [`a83dc30`](https://github.com/voicetel/voiceml-python-sdk/commit/a83dc30b1c2c693c95e79194cdec4147ec604e87) | 0.9.8 / `fb28d1cd` | 346/346, sync and async | 229/229 |
 | 🟦 TypeScript / Node | [`92cb752`](https://github.com/voicetel/voiceml-node-sdk/commit/92cb7527e7bc86f48c33df74b913c157456c7cbd) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
 | 🐹 Go | [`fe78ae4`](https://github.com/voicetel/voiceml-go-sdk/commit/fe78ae4bf0fd645073ff2763321b7ef8e6ff5ef3) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
-| ☕ Java | [`9ba42e9`](https://github.com/voicetel/voiceml-java-sdk/commit/9ba42e9b3580a9d4814e02a0d7b801daaab74bff) | 0.9.7 / `3b15c952` | 346/346 | 229/229 |
-| 🟪 C# / .NET | [`334f2ac`](https://github.com/voicetel/voiceml-csharp-sdk/commit/334f2ac5de2dcb49c2e3ea9aa8133ae95c7f7250) | 0.9.7 / `3b15c952` | 346/346 | 229/229 on .NET 8 and .NET 10 |
+| ☕ Java | [`5ce5bc5`](https://github.com/voicetel/voiceml-java-sdk/commit/5ce5bc521ead53490c20ca57b308225b86a9dca3) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
+| 🟪 C# / .NET | [`2abf789`](https://github.com/voicetel/voiceml-csharp-sdk/commit/2abf7893064cd76045e2bbd5e8b9792630f2d230) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 on .NET 8 and .NET 10 |
 | 💎 Ruby | [`ce8d39e`](https://github.com/voicetel/voiceml-ruby-sdk/commit/ce8d39e752110fcd9a3d11bcbfbd6b2cd9aa11aa) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
 | 🐘 PHP | [`8c4ae05`](https://github.com/voicetel/voiceml-php-sdk/commit/8c4ae0503be8675d00ae4cab29b15d106d9448b6) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
 | 🦅 Swift | [`0c06909`](https://github.com/voicetel/voiceml-swift/commit/0c069096b2019045d30779d8f4d11a370d3a495a) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
