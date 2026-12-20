@@ -47,6 +47,21 @@ Each row links to the official SDK source, and every install command selects a p
 
 The official .NET package is [`VoiceML` on nuget.org](https://www.nuget.org/packages/VoiceML), owned by the `voicetel` organization. To build from source instead, follow the SDK's [installation guide](https://github.com/voicetel/voiceml-csharp-sdk/blob/main/docs/installation.md).
 
+### Verified REST SDK source snapshots
+
+Checked **2026-12-20** against the exact `origin/main` commits below and their closed-task results. These are source-snapshot results, not published-package claims or live runtime parity. The offline corpus contains **224 successful-response fixtures plus 5 error fixtures**; those five error examples are not complete error coverage. A spec version and fixture hash apply only to that row's vendored snapshot, so later canonical changes require fresh verification.
+
+| Language | Verified `origin/main` commit | Vendored spec / fixture SHA-256 prefix | Contract operations | Offline fixtures |
+|---|---|---|---|---|
+| 🐍 Python | [`45ae8c7`](https://github.com/voicetel/voiceml-python-sdk/commit/45ae8c7d303f7b2d5782dbad3ff56115f77ad5d4) | 0.9.7 / `3b15c952` | 346/346, sync and async | 229/229 |
+| 🟦 TypeScript / Node | [`92cb752`](https://github.com/voicetel/voiceml-node-sdk/commit/92cb7527e7bc86f48c33df74b913c157456c7cbd) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
+| 🐹 Go | [`fe78ae4`](https://github.com/voicetel/voiceml-go-sdk/commit/fe78ae4bf0fd645073ff2763321b7ef8e6ff5ef3) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
+| ☕ Java | [`9ba42e9`](https://github.com/voicetel/voiceml-java-sdk/commit/9ba42e9b3580a9d4814e02a0d7b801daaab74bff) | 0.9.7 / `3b15c952` | 346/346 | 229/229 |
+| 🟪 C# / .NET | [`334f2ac`](https://github.com/voicetel/voiceml-csharp-sdk/commit/334f2ac5de2dcb49c2e3ea9aa8133ae95c7f7250) | 0.9.7 / `3b15c952` | 346/346 | 229/229 on .NET 8 and .NET 10 |
+| 💎 Ruby | [`ef09eee`](https://github.com/voicetel/voiceml-ruby-sdk/commit/ef09eee8e6117e48faab6b9fea7af6e07c7b446c) | 0.9.7 / `3b15c952` | 346/346 | 229/229 |
+| 🐘 PHP | [`8c4ae05`](https://github.com/voicetel/voiceml-php-sdk/commit/8c4ae0503be8675d00ae4cab29b15d106d9448b6) | 0.9.8 / `fb28d1cd` | 346/346 | 229/229 |
+| 🦅 Swift | [`682f25e`](https://github.com/voicetel/voiceml-swift/commit/682f25eef0064695a0d13a1de2253c99b187080c) | 0.9.7 / `3b15c952` | 346/346 | 229/229 |
+
 ## 📞 Client / real-time SDK
 
 The REST SDKs above run on your server. For calls from the user's own device, the **VoiceML RTC SDK** is the official TypeScript / JavaScript WebRTC client SDK: SIP over secure WebSocket (WSS) and WebRTC voice calling for web pages, Electron apps, and Capacitor apps, with a strongly typed `Device` and `Call` API. It authenticates with a short-lived VoiceML access token minted on your backend, so no API key or SIP password reaches the client. It is a separate product with its own version line, not a ninth REST SDK.
@@ -85,14 +100,14 @@ Release highlights:
 - **v0.9.2** — Messaging Service management, Pricing v1/v2 lookups (including Trunking rates), and separate Conversations/Messaging product hosts with configurable overrides.
 - **v0.9.5** (2026-10-21) — spec 0.9.4: `Calls` create accepts `TimeLimit`; conference participant create accepts `ConferenceStatusCallback*`; conference recording update accepts `PauseBehavior`; `Applications` create/update accept the `Sms*` webhook set and `PublicApplicationConnectEnabled`; `Messages` create accepts `SendAt`/`ScheduleType` for scheduled sends; transcription start gains `SpeechModel`/`EnableAutomaticPunctuation`/`IntelligenceService` and its callback field is renamed to the server's `StatusCallbackUrl`. All were fields the server already honored.
 - **v0.9.4** (2026-10-21) — spec 0.9.3: IncomingPhoneNumbers create/update accept `StatusCallback`/`StatusCallbackMethod`/`VoiceApplicationSid`, and OutgoingCallerIds create (caller-ID verification) accepts `CallDelay`/`Extension`/`StatusCallback`/`StatusCallbackMethod` — fields the server already honored but the SDKs could not send.
-- **v0.9.3** (2026-10-18) — correctness release: list iteration now follows the server's page links (the previous page-counter loop never terminated against the current API), POSTs are no longer replayed after timeouts or 5xx, per-call GETs the API retired are removed, credentials are kept out of default object dumps and storage redirects, and every SDK gained ~40 operations (333/333 spec coverage, enforced by committed contract tests) plus webhook signature validation. See each repository's release notes for endpoint-precise breaking changes.
+- **v0.9.3** (2026-10-18) — correctness release: list iteration now follows the server's page links (the previous page-counter loop never terminated against the current API), POSTs are no longer replayed after timeouts or 5xx, per-call GETs the API retired are removed, credentials are kept out of default object dumps and storage redirects, and every SDK gained ~40 operations (333/333 against that release's 333-operation spec snapshot, enforced by committed contract tests) plus webhook signature validation. See each repository's release notes for endpoint-precise breaking changes.
 
 ## 🛠️ Tooling
 
 | Tool | Repo | Purpose |
 |---|---|---|
 | **CLI** | [voiceml-cli](https://github.com/voicetel/voiceml-cli) | Interactive REPL + `-x` one-shot commands for a subset of the API. Independent release line; latest GitHub Release is [v0.2.1](https://github.com/voicetel/voiceml-cli/releases/tag/v0.2.1), built against the v0.9.3 SDK. Note: `go install …@latest` still resolves the stale pre-rename `v0.6.6` tag; install the release binaries or pin `@v0.2.1` until a >v0.6.6 line with retractions lands. |
-| **Collections** | [voiceml-api-collections](https://github.com/voicetel/voiceml-api-collections) | Postman v2.1 + Bruno requests. The [v0.9.4 release](https://github.com/voicetel/voiceml-api-collections/releases/tag/v0.9.4) is regenerated for the current spec: 333 operations, per-product host variables, and spec-correct form bodies. |
+| **Collections** | [voiceml-api-collections](https://github.com/voicetel/voiceml-api-collections) | Postman v2.1 + Bruno requests. The [v0.9.4 release](https://github.com/voicetel/voiceml-api-collections/releases/tag/v0.9.4) was regenerated for its 333-operation spec snapshot, with per-product host variables and spec-correct form bodies; that historical count is not a current-coverage claim. |
 
 ## ✨ What every SDK gives you
 
@@ -225,7 +240,7 @@ let call = try await c.calls.create(.init(to: "+14155550100", from: "+1415555010
 
 ## 🧩 Resource groups
 
-Resource names below are conceptual: Python/Ruby use snake_case, TypeScript/PHP/Swift use camelCase, C#/Go use exported members, and Java uses accessor methods. The first column is what v0.9.2 shipped for each resource family; the second is what v0.9.3 added or fixed. As of v0.9.3, every SDK covers all operations in the current spec, enforced by its committed contract tests.
+Resource names below are conceptual: Python/Ruby use snake_case, TypeScript/PHP/Swift use camelCase, C#/Go use exported members, and Java uses accessor methods. The first column is what v0.9.2 shipped for each resource family; the second is what v0.9.3 added or fixed. This release history is not a current coverage guarantee; use [Verified REST SDK source snapshots](#verified-rest-sdk-source-snapshots) for exact commits, spec snapshots and counts.
 
 | Resource group | Through v0.9.2 | Added or fixed in v0.9.3 |
 |---|---|---|
