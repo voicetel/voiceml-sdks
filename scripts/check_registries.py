@@ -77,6 +77,13 @@ def main() -> None:
         verify(fields["repository"].get("url") == "https://github.com/voicetel/voiceml-csharp-sdk", "NuGet package built from an unexpected repository")
     expect_pending("nuget", _nuget)
 
+    # The client-side RTC SDK has its own version line, advertised by its release link.
+    rtc = re.findall(r"https://github.com/voicetel/voiceml-rtc-sdk/releases/tag/v([\d.]+)", readme)
+    verify(len(set(rtc)) == 1, "RTC SDK release link missing or inconsistent")
+    rtc_npm = json.loads(get(f"https://registry.npmjs.org/@voicetel.com%2fvoiceml-rtc/{rtc[0]}"))
+    verify(rtc_npm["name"] == "@voicetel.com/voiceml-rtc" and rtc_npm["version"] == rtc[0], "RTC SDK npm identity/version mismatch")
+    verify(f"@voicetel.com/voiceml-rtc@{rtc[0]}/" in readme, "RTC SDK browser bundle URL does not pin the advertised version")
+
     releases = re.findall(r"https://github.com/(voicetel/[^/]+)/releases/tag/(v[\d.]+)", readme)
     for repo, tag in sorted(set(releases)):
         release = json.loads(get(f"https://api.github.com/repos/{repo}/releases/tags/{tag}"))
