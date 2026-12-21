@@ -2,10 +2,17 @@
 
 All notable changes to this catalogue are documented here.
 
-## [Unreleased]
+## [0.9.11] - 2026-12-21
+
+### Changed
+
+- Update the coordinated REST SDK release to v0.9.11 across all eight languages, with release links, registry status, canonical OpenAPI 0.9.11 coverage, and current request-signature notes.
+- Refresh the verified source-snapshot table to the exact v0.9.11 release commits and fixture digests; update the Java coordinate, C# .NET 10 floor, and Swift 6.0 floor.
+- Point collections documentation to v0.9.11 (346 operations in Postman and Bruno) and record the CLI `main` dependency on Go SDK v0.9.11 without changing the CLI's independent release version.
 
 ### Added
 
+- Add the coordinated SDK release preflight and guarded Dependabot queue workflows, with tests for version, CI, tag, and merge-eligibility checks.
 - List the VoiceML RTC SDK (`@voicetel.com/voiceml-rtc` 0.4.1) as a separate client / real-time SDK, with its install command, browser bundle, examples, release and licence. The REST SDK count stays at eight. The registry check now also verifies the advertised RTC SDK version on npm.
 
 ### Fixed
