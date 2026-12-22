@@ -2,6 +2,14 @@
 
 All notable changes to this catalogue are documented here.
 
+## [0.9.13] - 2026-12-22
+
+### Changed
+
+- Update the coordinated REST SDK release to v0.9.13 across all eight languages, with canonical OpenAPI 0.9.13, 350-operation coverage, and the VoiceML SIP Credential provisioning-code extension.
+- Refresh the verified source-snapshot table to the exact v0.9.13 release commits and fixture digests, and add the 0.9.12 and 0.9.13 release highlights.
+- Point collections documentation to v0.9.13 (350 operations in Postman and Bruno) and record the CLI `main` dependency on Go SDK v0.9.13 without changing the CLI's independent release version.
+
 ## [0.9.11] - 2026-12-21
 
 ### Changed
