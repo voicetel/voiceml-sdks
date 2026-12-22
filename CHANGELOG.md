@@ -2,6 +2,15 @@
 
 All notable changes to this catalogue are documented here.
 
+## [0.9.16] - 2026-12-22
+
+### Changed
+
+- Update the coordinated REST SDK release to v0.9.16 across all eight languages, with canonical OpenAPI 0.9.16, 355-operation coverage, and the combined 0.9.14/0.9.15/0.9.16 changes.
+- Refresh the verified source-snapshot table to the exact v0.9.16 release commits and fixture digests, and add the current release highlights.
+- Point collections documentation to v0.9.16 and record the CLI `main` dependency on Go SDK v0.9.16 without changing the CLI's independent release version.
+- Document the corrected provisioning-code example and exact nine-character schema constraint.
+
 ## [0.9.13] - 2026-12-22
 
 ### Changed
