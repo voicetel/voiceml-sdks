@@ -2,6 +2,13 @@
 
 All notable changes to this catalogue are documented here.
 
+## [0.9.17] - 2026-12-22
+
+### Changed
+
+- Update the coordinated REST SDK release to v0.9.17 across all eight languages, with canonical OpenAPI 0.9.17, 355-operation coverage, and the archive-deletion 503 and Calls/Days 404 documentation.
+- Refresh the verified source-snapshot table to the exact v0.9.17 release commits and fixture digests, and add the current release highlight.
+
 ## [0.9.16] - 2026-12-22
 
 ### Changed
