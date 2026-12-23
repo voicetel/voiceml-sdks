@@ -2,11 +2,11 @@
 
 Official client libraries for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — VoiceTel's Twilio-compatible voice, messaging and answering-machine-detection service. Eight hand-written REST SDKs in public repositories, plus a client-side [RTC SDK](#-client--real-time-sdk) for WebRTC calling; see [License](#-license) for their individual terms.
 
-![API](https://img.shields.io/badge/API-v0.9.17-blue)
+![API](https://img.shields.io/badge/API-v0.9.18-blue)
 ![Compatibility](https://img.shields.io/badge/Twilio--compatible-wire%20format-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![SDKs](https://img.shields.io/badge/SDKs-8-brightgreen)
-![RTC SDK](https://img.shields.io/badge/RTC%20SDK-0.4.1-blue)
+![RTC SDK](https://img.shields.io/badge/RTC%20SDK-0.8.0-blue)
 
 ## 📚 Table of Contents
 
@@ -39,7 +39,7 @@ Each row links to the official SDK source, and every install command selects a p
 | 🐍 **Python** | [voiceml-python-sdk](https://github.com/voicetel/voiceml-python-sdk) | `pip install voiceml` | `Client` + `AsyncClient`, Pydantic v2, httpx |
 | 🟦 **TypeScript / Node** | [voiceml-node-sdk](https://github.com/voicetel/voiceml-node-sdk) | `npm install @voicetel.com/voiceml` | ESM and CommonJS, async-only, `fetch`-based, zero runtime deps |
 | 🐹 **Go** | [voiceml-go-sdk](https://github.com/voicetel/voiceml-go-sdk) | `go get github.com/voicetel/voiceml-go-sdk` | `context.Context`, stdlib `net/http`, zero deps |
-| ☕ **Java** | [voiceml-java-sdk](https://github.com/voicetel/voiceml-java-sdk) | `com.voicetel:voiceml:0.9.17` | Java 11, `java.net.http`, Jackson, builders |
+| ☕ **Java** | [voiceml-java-sdk](https://github.com/voicetel/voiceml-java-sdk) | `com.voicetel:voiceml:0.9.18` | Java 11, `java.net.http`, Jackson, builders |
 | 🟪 **C# / .NET** | [voiceml-csharp-sdk](https://github.com/voicetel/voiceml-csharp-sdk) | `dotnet add package VoiceML` | .NET 10+, `async/await`, `System.Text.Json`, no runtime package dependencies |
 | 🐘 **PHP** | [voiceml-php-sdk](https://github.com/voicetel/voiceml-php-sdk) | `composer require voicetel/voiceml` | PHP 8.1+, Guzzle 7, typed enums, PSR-4 |
 | 💎 **Ruby** | [voiceml-ruby-sdk](https://github.com/voicetel/voiceml-ruby-sdk) | `gem install voiceml` | Ruby 3.3+, stdlib `Net::HTTP`, kwargs, zero runtime gem deps |
@@ -49,18 +49,18 @@ The official .NET package is [`VoiceML` on nuget.org](https://www.nuget.org/pack
 
 ### Verified REST SDK source snapshots
 
-Checked **2026-12-22** against the exact `v0.9.17` release commits below, their successful CI, and each SDK's recorded source-snapshot results. These are source-snapshot results, not live-service behavior claims. The offline corpus contains **224 successful-response fixtures plus 5 error fixtures**; those five error examples are not complete error coverage. A spec version and fixture hash apply only to that row's vendored snapshot, so later canonical changes require fresh verification.
+Checked **2026-12-23** against the exact `v0.9.18` release commits below, their successful CI, and each SDK's recorded source-snapshot results. These are source-snapshot results, not live-service behavior claims. The offline corpus contains **224 successful-response fixtures plus 5 error fixtures**; those five error examples are not complete error coverage. A spec version and fixture hash apply only to that row's vendored snapshot, so later canonical changes require fresh verification.
 
 | Language | Verified release commit | Vendored spec / fixture SHA-256 prefix | Contract operations | Offline fixtures |
 |---|---|---|---|---|
-| 🐍 Python | [`be704d6`](https://github.com/voicetel/voiceml-python-sdk/commit/c6fda5159d6b70accd02df3063c873cbc06606fe) | 0.9.17 / `0b93c84d` | 355/355, sync and async | 229/229 |
-| 🟦 TypeScript / Node | [`8250467`](https://github.com/voicetel/voiceml-node-sdk/commit/1e2b97f7602974d8e03adc3d2efaa6533778857a) | 0.9.17 / `0b93c84d` | 355/355 | 229/229 |
-| 🐹 Go | [`03a14a2`](https://github.com/voicetel/voiceml-go-sdk/commit/0e555d506f61e309c9e367faf01eeb592c26fc83) | 0.9.17 / `0b93c84d` | 355/355 | 229/229 |
-| ☕ Java | [`1c7def2`](https://github.com/voicetel/voiceml-java-sdk/commit/917b54fdaa4fb3776f66ef25fd90e39c3ea015d4) | 0.9.17 / `0b93c84d` | 355/355 | 229/229 |
-| 🟪 C# / .NET | [`7f68319`](https://github.com/voicetel/voiceml-csharp-sdk/commit/988f841336a5e264a853563e6f2ffd1500473810) | 0.9.17 / `0b93c84d` | 355/355 | 229/229 on .NET 10 |
-| 💎 Ruby | [`e5da307`](https://github.com/voicetel/voiceml-ruby-sdk/commit/654c7cf7db3700dddaf73f5cab14ab19e74a3a9e) | 0.9.17 / `0b93c84d` | 355/355 | 229/229 |
-| 🐘 PHP | [`d8e90c0`](https://github.com/voicetel/voiceml-php-sdk/commit/c6ea6e23e131f979d87ca738863d203d4225fc4b) | 0.9.17 / `0b93c84d` | 355/355 | 229/229 |
-| 🦅 Swift | [`69ed034`](https://github.com/voicetel/voiceml-swift/commit/ec9b46d4c933828cfb8578f7fbe095258a5aa7c5) | 0.9.17 / `0b93c84d` | 355/355 | 229/229 |
+| 🐍 Python | [`2c68367`](https://github.com/voicetel/voiceml-python-sdk/commit/2c683679d9377a1048795122f6896d060e6731bf) | 0.9.18 / `ef341c70` | 355/355, sync and async | 229/229 |
+| 🟦 TypeScript / Node | [`e146067`](https://github.com/voicetel/voiceml-node-sdk/commit/e14606795f187e6eebb5c9d0874cf4d3675017c0) | 0.9.18 / `ef341c70` | 355/355 | 229/229 |
+| 🐹 Go | [`4894087`](https://github.com/voicetel/voiceml-go-sdk/commit/4894087133348549e9a19a9ca0b13bdf0ba903c4) | 0.9.18 / `ef341c70` | 355/355 | 229/229 |
+| ☕ Java | [`25d93c5`](https://github.com/voicetel/voiceml-java-sdk/commit/25d93c5f31d02aef24acc8b2f55d413dc60ae07e) | 0.9.18 / `ef341c70` | 355/355 | 229/229 |
+| 🟪 C# / .NET | [`79e4c85`](https://github.com/voicetel/voiceml-csharp-sdk/commit/79e4c85e616b5c94dce48334877721467f568639) | 0.9.18 / `ef341c70` | 355/355 | 229/229 on .NET 10 |
+| 💎 Ruby | [`4e86b35`](https://github.com/voicetel/voiceml-ruby-sdk/commit/4e86b351c3e42edb39bcda5953ab67ea51db704f) | 0.9.18 / `ef341c70` | 355/355 | 229/229 |
+| 🐘 PHP | [`d3674e6`](https://github.com/voicetel/voiceml-php-sdk/commit/d3674e63198cfa11a14a840d386623c883fb4797) | 0.9.18 / `ef341c70` | 355/355 | 229/229 |
+| 🦅 Swift | [`17a8e07`](https://github.com/voicetel/voiceml-swift/commit/17a8e0766aeb9822e38e5c6af5fde40f86f5a018) | 0.9.18 / `ef341c70` | 355/355 | 229/229 |
 
 ## 📞 Client / real-time SDK
 
@@ -70,7 +70,7 @@ The REST SDKs above run on your server. For calls from the user's own device, th
 |---|---|---|---|
 | 📞 **Browser / Electron / Capacitor** | [voiceml-rtc-sdk](https://github.com/voicetel/voiceml-rtc-sdk) | `npm install @voicetel.com/voiceml-rtc sip.js@0.21.2` | Strict TypeScript, ESM and CommonJS, `sip.js` 0.21.2 as the sole peer dependency |
 
-Without a bundler, load the pinned browser bundle from jsDelivr, which includes `sip.js` and exposes the global `VoiceML`: `https://cdn.jsdelivr.net/npm/@voicetel.com/voiceml-rtc@0.4.1/dist/browser/voiceml-rtc.min.js`. The same build is also on GitHub Packages as `@voicetel/voiceml-rtc`. Runnable examples (token server, browser quickstart, CDN script tag, React, Electron, Capacitor, TURN relay) are in its [examples](https://github.com/voicetel/voiceml-rtc-sdk/tree/main/examples) folder.
+Without a bundler, load the pinned browser bundle from jsDelivr, which includes `sip.js` and exposes the global `VoiceML`: `https://cdn.jsdelivr.net/npm/@voicetel.com/voiceml-rtc@0.8.0/dist/browser/voiceml-rtc.min.js`. The same build is also on GitHub Packages as `@voicetel/voiceml-rtc`. Runnable examples (token server, browser quickstart, CDN script tag, React, Electron, Capacitor, TURN relay) are in its [examples](https://github.com/voicetel/voiceml-rtc-sdk/tree/main/examples) folder.
 
 ## 🏷️ Releases
 
@@ -78,22 +78,23 @@ For maintainers: run **SDK release preflight** in this repository before tagging
 
 The **SDK Dependabot queue** reports eligible lockfile-only updates on weekdays. To enable squash merges, configure `SDK_QUEUE_TOKEN` with an expiring credential limited to these SDK repositories (Contents write, Pull requests read, Actions read; no admin or ruleset bypass), enforce strict required CI checks on `main`, and set the repository variable `SDK_QUEUE_MODE` to `merge`. Manifest changes, workflow changes, and PRs without successful CI and CodeQL stay under manual review. Keep catalogue `main` protected before attaching a write credential.
 
-Release status checked **2026-12-22**: all eight SDK repositories have a **v0.9.17 GitHub Release**, built against canonical OpenAPI 0.9.17 with 355 covered operations. Version 0.9.17 is published to PyPI, npm, the Go proxy, Maven Central, RubyGems, Packagist and NuGet; SwiftPM uses the same repository tag. This catalogue's own latest GitHub Release is [v0.9.17](https://github.com/voicetel/voiceml-sdks/releases/tag/v0.9.17).
+Release status checked **2026-12-23**: all eight SDK repositories have a **v0.9.18 GitHub Release**, built against canonical OpenAPI 0.9.18 with 355 covered operations. Version 0.9.18 is published to PyPI, npm, the Go proxy, Maven Central, RubyGems, Packagist and NuGet; SwiftPM uses the same repository tag. This catalogue's own latest GitHub Release is [v0.9.18](https://github.com/voicetel/voiceml-sdks/releases/tag/v0.9.18).
 
 | Language | Latest release | All releases |
 |---|---|---|
-| 🐍 Python | [v0.9.17](https://github.com/voicetel/voiceml-python-sdk/releases/tag/v0.9.17) | [history](https://github.com/voicetel/voiceml-python-sdk/releases) |
-| 🟦 TypeScript / Node | [v0.9.17](https://github.com/voicetel/voiceml-node-sdk/releases/tag/v0.9.17) | [history](https://github.com/voicetel/voiceml-node-sdk/releases) |
-| 🐹 Go | [v0.9.17](https://github.com/voicetel/voiceml-go-sdk/releases/tag/v0.9.17) | [history](https://github.com/voicetel/voiceml-go-sdk/releases) |
-| ☕ Java | [v0.9.17](https://github.com/voicetel/voiceml-java-sdk/releases/tag/v0.9.17) | [history](https://github.com/voicetel/voiceml-java-sdk/releases) |
-| 🟪 C# / .NET | [v0.9.17](https://github.com/voicetel/voiceml-csharp-sdk/releases/tag/v0.9.17) | [history](https://github.com/voicetel/voiceml-csharp-sdk/releases) |
-| 🐘 PHP | [v0.9.17](https://github.com/voicetel/voiceml-php-sdk/releases/tag/v0.9.17) | [history](https://github.com/voicetel/voiceml-php-sdk/releases) |
-| 💎 Ruby | [v0.9.17](https://github.com/voicetel/voiceml-ruby-sdk/releases/tag/v0.9.17) | [history](https://github.com/voicetel/voiceml-ruby-sdk/releases) |
-| 🦅 Swift | [v0.9.17](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.17) | [history](https://github.com/voicetel/voiceml-swift/releases) |
+| 🐍 Python | [v0.9.18](https://github.com/voicetel/voiceml-python-sdk/releases/tag/v0.9.18) | [history](https://github.com/voicetel/voiceml-python-sdk/releases) |
+| 🟦 TypeScript / Node | [v0.9.18](https://github.com/voicetel/voiceml-node-sdk/releases/tag/v0.9.18) | [history](https://github.com/voicetel/voiceml-node-sdk/releases) |
+| 🐹 Go | [v0.9.18](https://github.com/voicetel/voiceml-go-sdk/releases/tag/v0.9.18) | [history](https://github.com/voicetel/voiceml-go-sdk/releases) |
+| ☕ Java | [v0.9.18](https://github.com/voicetel/voiceml-java-sdk/releases/tag/v0.9.18) | [history](https://github.com/voicetel/voiceml-java-sdk/releases) |
+| 🟪 C# / .NET | [v0.9.18](https://github.com/voicetel/voiceml-csharp-sdk/releases/tag/v0.9.18) | [history](https://github.com/voicetel/voiceml-csharp-sdk/releases) |
+| 🐘 PHP | [v0.9.18](https://github.com/voicetel/voiceml-php-sdk/releases/tag/v0.9.18) | [history](https://github.com/voicetel/voiceml-php-sdk/releases) |
+| 💎 Ruby | [v0.9.18](https://github.com/voicetel/voiceml-ruby-sdk/releases/tag/v0.9.18) | [history](https://github.com/voicetel/voiceml-ruby-sdk/releases) |
+| 🦅 Swift | [v0.9.18](https://github.com/voicetel/voiceml-swift/releases/tag/v0.9.18) | [history](https://github.com/voicetel/voiceml-swift/releases) |
 
-The RTC SDK is released separately, outside the coordinated REST release and its preflight. Its latest release is [v0.4.1](https://github.com/voicetel/voiceml-rtc-sdk/releases/tag/v0.4.1) ([history](https://github.com/voicetel/voiceml-rtc-sdk/releases)), published to npm as `@voicetel.com/voiceml-rtc` 0.4.1.
+The RTC SDK is released separately, outside the coordinated REST release and its preflight. Its latest release is [v0.8.0](https://github.com/voicetel/voiceml-rtc-sdk/releases/tag/v0.8.0) ([history](https://github.com/voicetel/voiceml-rtc-sdk/releases)), published to npm as `@voicetel.com/voiceml-rtc` 0.8.0.
 
 Release highlights:
+- **v0.9.18** (2026-12-23) — spec 0.9.18 with 355 covered operations. Messaging Service URL fields are nullable until named, and responses include `links` and `us_app_to_person_registered`.
 - **v0.9.17** (2026-12-22) — spec 0.9.17 with 355 covered operations. Archive deletion (`DELETE /v1/Archives/{Date}/Calls/{Sid}`) is documented as asynchronous (the 204 acknowledges and the archive files are rewritten asynchronously) and gains a 503 response when archive deletion is not configured; `GET /v1/Exports/Calls/Days` documents a 404 response when the deployment has no exported-day store.
 Release highlights:
 - **v0.9.16** (2026-12-22) — spec 0.9.16 with 355 covered operations. This coordinated line includes the 0.9.14 receipt-nullability and `address_configurations` corrections plus 0.9.15's ChannelMetadata fetch, service-scoped User Conversation fetch/update/delete, and webhook `Filters`/`Triggers`/`ReplayAfter` fields. The provisioning-code example now satisfies its own pattern, and the schema declares an exact length of nine characters.
@@ -114,8 +115,8 @@ Release highlights:
 
 | Tool | Repo | Purpose |
 |---|---|---|
-| **CLI** | [voiceml-cli](https://github.com/voicetel/voiceml-cli) | Interactive REPL + `-x` one-shot commands for a subset of the API. Independent release line; latest GitHub Release is [v0.2.1](https://github.com/voicetel/voiceml-cli/releases/tag/v0.2.1), built against the v0.9.3 SDK. The unreleased `main` branch now uses Go SDK v0.9.17. Note: `go install …@latest` still resolves the stale pre-rename `v0.6.6` tag; install the release binaries or pin `@v0.2.1` until a >v0.6.6 line with retractions lands. |
-| **Collections** | [voiceml-api-collections](https://github.com/voicetel/voiceml-api-collections) | Postman v2.1 + Bruno requests. The [v0.9.17 release](https://github.com/voicetel/voiceml-api-collections/releases/tag/v0.9.17) is regenerated for canonical OpenAPI 0.9.17, covers all 355 operations in both formats, and preserves per-product host variables and spec-correct form bodies. |
+| **CLI** | [voiceml-cli](https://github.com/voicetel/voiceml-cli) | Interactive REPL + `-x` one-shot commands for a subset of the API. Independent release line; latest GitHub Release is [v0.2.1](https://github.com/voicetel/voiceml-cli/releases/tag/v0.2.1), built against the v0.9.3 SDK. The unreleased `main` branch now uses Go SDK v0.9.16. Note: `go install …@latest` still resolves the stale pre-rename `v0.6.6` tag; install the release binaries or pin `@v0.2.1` until a >v0.6.6 line with retractions lands. |
+| **Collections** | [voiceml-api-collections](https://github.com/voicetel/voiceml-api-collections) | Postman v2.1 + Bruno requests. The [v0.9.18 release](https://github.com/voicetel/voiceml-api-collections/releases/tag/v0.9.18) is regenerated for canonical OpenAPI 0.9.18, covers all 355 operations in both formats, and preserves per-product host variables and spec-correct form bodies. |
 
 ## ✨ What every SDK gives you
 
@@ -304,7 +305,7 @@ Every SDK's README lists the per-language nuances.
 
 ## 🔢 Versioning
 
-- Latest **coordinated SDK release**: **v0.9.17** (published to PyPI, npm, the Go proxy, Maven Central, RubyGems, Packagist and NuGet; SwiftPM uses the repository tag). This catalogue's latest release is **v0.9.17**.
+- Latest **coordinated SDK release**: **v0.9.18** (published to PyPI, npm, the Go proxy, Maven Central, RubyGems, Packagist and NuGet; SwiftPM uses the repository tag). This catalogue's latest release is **v0.9.18**.
 - The eight language SDKs track the API spec version together at release time. The RTC SDK and the CLI have their own version lines; collections and catalogue releases can lag.
 - A spec version alone does not establish operation coverage: the document can change before the next version cut. Match coverage claims to a dated spec snapshot and a passing contract test, and check Unreleased changes separately from published packages.
 - The public API reference is at [voicetel.com/docs/api/v0.9/voiceml/](https://voicetel.com/docs/api/v0.9/voiceml/). The path uses major.minor, so patch releases stay on `/v0.9/`.

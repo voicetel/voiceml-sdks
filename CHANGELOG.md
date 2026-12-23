@@ -2,6 +2,14 @@
 
 All notable changes to this catalogue are documented here.
 
+## [0.9.18] - 2026-12-23
+
+### Changed
+
+- Update the coordinated REST SDK release to v0.9.18 across all eight languages, with canonical OpenAPI 0.9.18, 355-operation coverage, and the Messaging Service nullable URL and response-field updates.
+- Refresh the verified source-snapshot table to the exact v0.9.18 release commits and fixture digests, and add the current release highlight.
+- Refresh collections documentation to v0.9.18 and correct the separately released RTC SDK reference to v0.8.0.
+
 ## [0.9.17] - 2026-12-22
 
 ### Changed
