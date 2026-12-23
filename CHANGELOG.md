@@ -10,6 +10,14 @@ All notable changes to this catalogue are documented here.
   `go install …@latest` resolution after the historical tag retractions.
 - Remove a duplicated release-highlights heading.
 
+## [0.9.19] - 2026-12-23
+
+### Changed
+
+- Update the coordinated REST SDK release to v0.9.19 across all eight languages, with canonical OpenAPI 0.9.19, 355-operation coverage, and repeatable service-scoped Bindings query parameters.
+- Refresh the verified source-snapshot table to the exact v0.9.19 release commits and fixture digest `c205ab88`, and add the current release highlight.
+- Refresh collections documentation to v0.9.19.
+
 ## [0.9.18] - 2026-12-23
 
 ### Changed
