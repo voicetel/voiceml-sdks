@@ -2,6 +2,14 @@
 
 All notable changes to this catalogue are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- Update the CLI entry to v0.7.0 with Go SDK v0.9.18 and document the restored
+  `go install …@latest` resolution after the historical tag retractions.
+- Remove a duplicated release-highlights heading.
+
 ## [0.9.18] - 2026-12-23
 
 ### Changed

@@ -96,7 +96,6 @@ The RTC SDK is released separately, outside the coordinated REST release and its
 Release highlights:
 - **v0.9.18** (2026-12-23) — spec 0.9.18 with 355 covered operations. Messaging Service URL fields are nullable until named, and responses include `links` and `us_app_to_person_registered`.
 - **v0.9.17** (2026-12-22) — spec 0.9.17 with 355 covered operations. Archive deletion (`DELETE /v1/Archives/{Date}/Calls/{Sid}`) is documented as asynchronous (the 204 acknowledges and the archive files are rewritten asynchronously) and gains a 503 response when archive deletion is not configured; `GET /v1/Exports/Calls/Days` documents a 404 response when the deployment has no exported-day store.
-Release highlights:
 - **v0.9.16** (2026-12-22) — spec 0.9.16 with 355 covered operations. This coordinated line includes the 0.9.14 receipt-nullability and `address_configurations` corrections plus 0.9.15's ChannelMetadata fetch, service-scoped User Conversation fetch/update/delete, and webhook `Filters`/`Triggers`/`ReplayAfter` fields. The provisioning-code example now satisfies its own pattern, and the schema declares an exact length of nine characters.
 - **v0.9.13** (2026-12-22) — spec 0.9.13 with 350 covered operations. Every SDK exposes the VoiceML SIP Credential provisioning-code extension: `POST …/SIP/CredentialLists/{CredentialListSid}/Credentials/{Sid}/ProvisionCodes.json` accepts `Domain`, supports the optional `Idempotency-Key` header, and returns the single-use, 30-day activation code once. Python already shipped this operation in its 0.9.12 source; 0.9.13 aligns the canonical version and the other seven SDKs.
 - **v0.9.12** (2026-12-21) — spec 0.9.12 adds archived-call deletion from Bulk Export and Calls Day export list/fetch operations. See each repository's release notes for language-specific coverage, including Python's early inclusion of the provisioning-code extension.
@@ -115,7 +114,7 @@ Release highlights:
 
 | Tool | Repo | Purpose |
 |---|---|---|
-| **CLI** | [voiceml-cli](https://github.com/voicetel/voiceml-cli) | Interactive REPL + `-x` one-shot commands for a subset of the API. Independent release line; latest GitHub Release is [v0.2.1](https://github.com/voicetel/voiceml-cli/releases/tag/v0.2.1), built against the v0.9.3 SDK. The unreleased `main` branch now uses Go SDK v0.9.16. Note: `go install …@latest` still resolves the stale pre-rename `v0.6.6` tag; install the release binaries or pin `@v0.2.1` until a >v0.6.6 line with retractions lands. |
+| **CLI** | [voiceml-cli](https://github.com/voicetel/voiceml-cli) | Interactive REPL + `-x` one-shot commands for a subset of the API. Independent release line; latest GitHub Release is [v0.7.0](https://github.com/voicetel/voiceml-cli/releases/tag/v0.7.0), built against Go SDK v0.9.18. The historical pre-rename v0.6.3, v0.6.4, and v0.6.6 releases are retracted, so `go install …@latest` resolves the current release. |
 | **Collections** | [voiceml-api-collections](https://github.com/voicetel/voiceml-api-collections) | Postman v2.1 + Bruno requests. The [v0.9.18 release](https://github.com/voicetel/voiceml-api-collections/releases/tag/v0.9.18) is regenerated for canonical OpenAPI 0.9.18, covers all 355 operations in both formats, and preserves per-product host variables and spec-correct form bodies. |
 
 ## ✨ What every SDK gives you
