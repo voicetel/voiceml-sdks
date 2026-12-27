@@ -2,13 +2,13 @@
 
 All notable changes to this catalogue are documented here.
 
-## [Unreleased]
+## [0.9.22] - 2026-12-27
 
 ### Changed
 
-- Update the CLI entry to v0.7.0 with Go SDK v0.9.18 and document the restored
-  `go install …@latest` resolution after the historical tag retractions.
-- Remove a duplicated release-highlights heading.
+- Update the coordinated REST SDK release to v0.9.22 across all eight languages — a catch-up cut folding in canonical OpenAPI 0.9.20–0.9.22 (SIP Domain MessageWaiting, Voice v2 Recording Configurations, and SIP credential provisioning-code revocation), with 364-operation coverage.
+- Refresh the verified source-snapshot table to the exact v0.9.22 release commits and fixture digest `2475aaa6`, and add the current release highlight.
+- Update the CLI entry to v0.7.1 (Go SDK v0.9.22) and refresh collections documentation to v0.9.22.
 
 ## [0.9.19] - 2026-12-23
 
