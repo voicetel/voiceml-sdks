@@ -2,6 +2,17 @@
 
 All notable changes to this catalogue are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- Advance the catalogue's API source metadata to OpenAPI 0.9.24 for the Balance
+  field-description correction (callBroadcast #922 / PR #775). Canonical JSON
+  SHA-256: `1b13ef740d5339fbc88f347c3b9e45e3645651fa9f03b093f019736fdc95472d`;
+  YAML SHA-256: `aef2d9858456381e726ab8d5f24386ab0671039efdc06a263770b272042bbe9b`.
+  No SDK packages, tags, releases, operations, or runtime behavior are changed;
+  existing release pins remain unchanged.
+
 ## [0.9.22] - 2026-12-27
 
 ### Changed
