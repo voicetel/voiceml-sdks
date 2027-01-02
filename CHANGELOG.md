@@ -6,6 +6,13 @@ All notable changes to this catalogue are documented here.
 
 ### Changed
 
+- Advance the catalogue's API source metadata to OpenAPI 0.9.25 for the
+  nullable service-webhook method correction (callBroadcast #714 / PRs
+  #788/#790). Canonical JSON SHA-256:
+  `39ff1d105e50da0d04ead719b9fb1c06e90fe6fb63c8c2287df3b3fff280881e`;
+  YAML SHA-256: `891d787202e4bfec363cc5353dc397c304063b9d56ad7afdcfd72d9721fc02b1`.
+  No SDK packages, tags, releases, operations, or runtime behavior are changed;
+  existing release pins remain unchanged.
 - Advance the catalogue's API source metadata to OpenAPI 0.9.24 for the Balance
   field-description correction (callBroadcast #922 / PR #775). Canonical JSON
   SHA-256: `1b13ef740d5339fbc88f347c3b9e45e3645651fa9f03b093f019736fdc95472d`;

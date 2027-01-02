@@ -2,7 +2,7 @@
 
 Official client libraries for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — VoiceTel's Twilio-compatible voice, messaging and answering-machine-detection service. Eight hand-written REST SDKs in public repositories, plus a client-side [RTC SDK](#-client--real-time-sdk) for WebRTC calling; see [License](#-license) for their individual terms.
 
-![API](https://img.shields.io/badge/API-v0.9.24-blue)
+![API](https://img.shields.io/badge/API-v0.9.25-blue)
 ![Compatibility](https://img.shields.io/badge/Twilio--compatible-wire%20format-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![SDKs](https://img.shields.io/badge/SDKs-8-brightgreen)
@@ -80,10 +80,13 @@ The **SDK Dependabot queue** reports eligible lockfile-only updates on weekdays.
 
 Release status checked **2026-12-27**: all eight SDK repositories have a **v0.9.22 GitHub Release**, built against canonical OpenAPI 0.9.22 with 364 covered operations. Version 0.9.22 is published to PyPI, npm, the Go proxy, Maven Central, RubyGems, Packagist and NuGet; SwiftPM uses the same repository tag. This catalogue's own latest GitHub Release is [v0.9.22](https://github.com/voicetel/voiceml-sdks/releases/tag/v0.9.22).
 
-The canonical source snapshot is now OpenAPI 0.9.24 for the Balance
-field-description correction (callBroadcast #922 / PR #775). This
+The canonical source snapshot is now OpenAPI 0.9.25 for the nullable
+service-webhook method correction (callBroadcast #714 / PRs #788/#790). This
 source-only update does not change the published SDK release pins below;
 their updates and publication remain separate decisions.
+
+Canonical JSON SHA-256: `39ff1d105e50da0d04ead719b9fb1c06e90fe6fb63c8c2287df3b3fff280881e`;
+YAML SHA-256: `891d787202e4bfec363cc5353dc397c304063b9d56ad7afdcfd72d9721fc02b1`.
 
 | Language | Latest release | All releases |
 |---|---|---|
